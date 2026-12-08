@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Sustainable Are You?</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #F5F4EE;
+  --ink: #171916;
+  --green: #C8FA72;
+  --line: #D7D8D0;
+  --muted: #73776F;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+header {
+  height: 76px;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.header-right {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+main {
+  min-height: calc(100vh - 145px);
+}
+
+.screen {
+  display: none;
+  max-width: 1200px;
+  margin: auto;
+  padding: 75px 6%;
+  animation: fadeIn .35s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tag {
+  display: inline-block;
+  padding: 9px 15px;
+  border: 1px solid var(--ink);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.055em;
+}
+
+.hero-title {
+  font-size: clamp(65px, 10vw, 145px);
+  line-height: .94;
+  margin: 40px 0;
+  font-weight: 700;
+}
+
+.highlight {
+  background: var(--green);
+  padding: 0 12px;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-top: 60px;
+}
+
+.description {
+  max-width: 420px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #4C514A;
+}
+
+.primary-btn {
+  background: var(--ink);
+  color: white;
+  border: 1px solid var(--ink);
+  padding: 20px 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  background: var(--green);
+  color: var(--ink);
+}
+
+.circle-decoration {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  transform: rotate(-15deg);
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 5px;
+  background: var(--line);
+  margin: 22px 0 70px;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #171916;
+  transition: width .3s;
+}
+
+.question-category {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.question-title {
+  font-size: clamp(38px, 6vw, 75px);
+  line-height: 1.08;
+  margin: 25px 0 45px;
+  max-width: 850px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.option {
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 25px;
+  min-height: 100px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: .2s;
+}
+
+.option:hover {
+  border-color: var(--ink);
+}
+
+.option.selected {
+  background: var(--green);
+  border-color: var(--ink);
+}
+
+.option-letter {
+  border: 1px solid currentColor;
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.quiz-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 45px;
+}
+
+.back-btn {
+  border: none;
+  background: none;
+  padding: 15px 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.primary-btn:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.result-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.result-title {
+  font-size: clamp(48px, 6vw, 85px);
+  line-height: 1;
+  margin: 25px 0;
+}
+
+.score-circle {
+  width: min(100%, 350px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+}
+
+.score-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(80px, 11vw, 130px);
+  font-weight: 700;
+  letter-spacing: -8px;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.result-description {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #555B52;
+}
+
+.tips-section {
+  margin-top: 85px;
+  border-top: 1px solid var(--ink);
+  padding-top: 25px;
+}
+
+.tips-section h3 {
+  font-size: 32px;
+}
+
+.tip {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.disclaimer {
+  margin: 30px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 6%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 700px) {
+  header { padding: 0 5%; }
+  .screen { padding: 55px 5%; }
+  .hero-title { font-size: clamp(58px, 13vw, 90px); }
+  .hero-bottom { flex-direction: column; align-items: start; }
+  .circle-decoration { width: 110px; height: 110px; font-size: 45px; }
+  .options { grid-template-columns: 1fr; }
+  .result-layout { grid-template-columns: 1fr; gap: 35px; }
+  .score-circle { width: 260px; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SUSTAINABILITY®</div>
+  <div class="header-right">A DIGITAL EXPERIENCE / 2026</div>
+</header>
+
+<main>
+
+<!-- HOME SCREEN -->
+<section id="home" class="screen active">
+  <span class="tag">AN INTERACTIVE SELF-CHECK</span>
+
+  <h1 class="hero-title">
+    HOW<br>
+    SUSTAINABLE<br>
+    <span class="highlight">ARE YOU?</span>
+  </h1>
+
+  <div class="hero-bottom">
+    <div>
+      <p class="description">
+        Every choice leaves a mark. From what we buy
+        to what we throw away, our everyday habits
+        shape the world around us.
+        <br><br>
+        Take this quick quiz to reflect on your habits
+        and discover small ways to make a difference.
+      </p>
+      <button class="primary-btn" onclick="startQuiz()">
+        START THE QUIZ &nbsp; ↗
+      </button>
+    </div>
+
+    <div class="circle-decoration">✳</div>
+  </div>
+</section>
+
+<!-- QUIZ SCREEN -->
+<section id="quiz" class="screen">
+
+  <div class="quiz-top">
+    <span id="question-count">QUESTION 01 / 05</span>
+    <span>YOUR DAILY IMPACT</span>
+  </div>
+
+  <div class="progress-track">
+    <div id="progress" class="progress-fill"></div>
+  </div>
+
+  <div class="question-category" id="category"></div>
+  <h2 class="question-title" id="question-title"></h2>
+
+  <div class="options" id="options"></div>
+
+  <div class="quiz-actions">
+    <button class="back-btn" onclick="previousQuestion()">
+      ← BACK
+    </button>
+
+    <button class="primary-btn" id="next-btn"
+      onclick="nextQuestion()" disabled>
+      NEXT QUESTION →
+    </button>
+  </div>
+
+</section>
+
+<!-- RESULTS SCREEN -->
+<section id="results" class="screen">
+
+  <span class="tag">YOUR PERSONAL RESULTS</span>
+
+  <div class="result-layout">
+
+    <div>
+      <h2 class="result-title" id="result-title"></h2>
+      <p class="result-description" id="result-description"></p>
+
+      <button class="primary-btn" onclick="restartQuiz()">
+        TAKE THE QUIZ AGAIN ↗
+      </button>
+    </div>
+
+    <div class="score-circle">
+      <div class="score-number" id="score">0</div>
+      <div class="score-label">OUT OF 100</div>
+    </div>
+
+  </div>
+
+  <div class="tips-section">
+    <h3>SMALL CHANGES. BIG IDEAS.</h3>
+    <p class="description">
+      Here are a few ways to rethink your everyday habits.
+    </p>
+    <div id="tips"></div>
+  </div>
+
+  <p class="disclaimer">
+    This score is a reflection tool, not a scientific
+    measurement of your carbon footprint. Environmental
+    impact also depends on systems and circumstances
+    beyond individual choices.
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+  <span>ME AND SUSTAINABILITY — FINAL PROJECT</span>
+  <span>DESIGNED FOR A MORE CONSCIOUS FUTURE</span>
+</footer>
+
+<script>
+const questions = [
+  {
+    category: "01 / CONSUMPTION",
+    question: "How often do you buy things you don't really need?",
+    options: [
+      { text: "Very often", points: 0 },
+      { text: "Sometimes", points: 5 },
+      { text: "Rarely", points: 15 },
+      { text: "Almost never", points: 20 }
+    ],
+    tip: "Before buying something new, ask yourself if you truly need it. Try waiting 24 hours before making an unnecessary purchase."
+  },
+  {
+    category: "02 / REUSABLE ITEMS",
+    question: "How often do you use reusable bags, bottles, or cups?",
+    options: [
+      { text: "Never", points: 0 },
+      { text: "Rarely", points: 5 },
+      { text: "Most of the time", points: 15 },
+      { text: "Always", points: 20 }
+    ],
+    tip: "Carry a reusable water bottle or shopping bag. Keeping one near your door can help you remember."
+  },
+  {
+    category: "03 / FOOD WASTE",
+    question: "How often do you throw away food?",
+    options: [
+      { text: "Almost every day", points: 0 },
+      { text: "A few times a week", points: 5 },
+      { text: "Rarely", points: 15 },
+      { text: "Almost never", points: 20 }
+    ],
+    tip: "Plan meals before shopping, store food carefully, and use leftovers to reduce food waste."
+  },
+  {
+    category: "04 / TRANSPORTATION",
+    question: "How often do you choose walking, biking, or public transportation?",
+    options: [
+      { text: "Never", points: 0 },
+      { text: "Sometimes", points: 5 },
+      { text: "Most of the time", points: 15 },
+      { text: "Whenever possible", points: 20 }
+    ],
+    tip: "When it is safe and practical, consider walking, biking, or using public transportation instead of driving alone."
+  },
+  {
+    category: "05 / WASTE",
+    question: "What do you usually do before throwing something away?",
+    options: [
+      { text: "Throw it away immediately", points: 0 },
+      { text: "Check if it can be recycled", points: 5 },
+      { text: "Try to reuse it first", points: 15 },
+      { text: "Repair, reuse, or donate when possible", points: 20 }
+    ],
+    tip: "Before throwing something away, think about whether it can be repaired, reused, donated, or properly recycled."
+  }
+];
+
+let currentQuestion = 0;
+let answers = new Array(questions.length).fill(null);
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function startQuiz() {
+  currentQuestion = 0;
+  answers = new Array(questions.length).fill(null);
+  showScreen("quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQuestion];
+
+  document.getElementById("question-count").textContent =
+    `QUESTION ${String(currentQuestion + 1).padStart(2, "0")} / 05`;
+
+  document.getElementById("progress").style.width =
+    `${(currentQuestion / questions.length) * 100}%`;
+
+  document.getElementById("category").textContent = q.category;
+  document.getElementById("question-title").textContent = q.question;
+
+  const optionsContainer = document.getElementById("options");
+  optionsContainer.innerHTML = "";
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+
+    if (answers[currentQuestion] === index) {
+      button.classList.add("selected");
+    }
+
+    const letter = document.createElement("span");
+    letter.className = "option-letter";
+    letter.textContent = String.fromCharCode(65 + index);
+
+    const label = document.createElement("span");
+    label.textContent = option.text;
+
+    button.appendChild(letter);
+    button.appendChild(label);
+
+    button.addEventListener("click", () => {
+      selectAnswer(index);
+    });
+
+    optionsContainer.appendChild(button);
+  });
+
+  const nextButton = document.getElementById("next-btn");
+  nextButton.disabled = answers[currentQuestion] === null;
+
+  nextButton.textContent =
+    currentQuestion === questions.length - 1
+      ? "SEE MY RESULTS →"
+      : "NEXT QUESTION →";
+}
+
+function selectAnswer(index) {
+  answers[currentQuestion] = index;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (answers[currentQuestion] === null) return;
+
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function previousQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  } else {
+    showScreen("home");
+  }
+}
+
+function showResults() {
+  let total = 0;
+
+  answers.forEach((answer, index) => {
+    total += questions[index].options[answer].points;
+  });
+
+  let title;
+  let description;
+
+  if (total >= 80) {
+    title = "THE CONSCIOUS CHANGEMAKER.";
+    description =
+      "You're making many thoughtful choices in your daily life. Keep learning, questioning, and looking for ways to support a more sustainable future.";
+  } else if (total >= 50) {
+    title = "THE GROWING THINKER.";
+    description =
+      "You've already developed some sustainable habits. There is still room to grow, and even small changes can help you become more conscious of your impact.";
+  } else {
+    title = "THE FRESH START.";
+    description =
+      "Every journey begins somewhere. This is an opportunity to rethink everyday habits and discover practical ways to reduce waste and unnecessary consumption.";
+  }
+
+  document.getElementById("score").textContent = total;
+  document.getElementById("result-title").textContent = title;
+  document.getElementById("result-description").textContent = description;
+
+  const tipsContainer = document.getElementById("tips");
+  tipsContainer.innerHTML = "";
+
+  const suggestions = questions
+    .map((q, index) => ({
+      tip: q.tip,
+      points: q.options[answers[index]].points
+    }))
+    .sort((a, b) => a.points - b.points)
+    .slice(0, 3);
+
+  suggestions.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "tip";
+    div.textContent =
+      `${String(index + 1).padStart(2, "0")} — ${item.tip}`;
+    tipsContainer.appendChild(div);
+  });
+
+  showScreen("results");
+}
+
+function restartQuiz() {
+  startQuiz();
+}
+</script>
+
+</body>
+</html>
